@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshMart - Fruits</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0fff0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(to right, #c51414, #c51414);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #c51414;
+            margin-bottom: 20px;
+            border-left: 6px solid #c51414;
+            padding-left: 15px;
+        }
+
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .product {
+            background: linear-gradient(to bottom right, #e6ffe6, #ffffff);
+            border-radius: 12px;
+            padding: 15px;
+            width: 240px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product h3 {
+            margin: 10px 0;
+            color: #c51414;
+        }
+
+        .product p {
+            font-weight: bold;
+            color: #444;
+        }
+
+        .quantity {
+            width: 60px;
+            padding: 5px;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .add-to-cart {
+            margin-top: 8px;
+            padding: 8px 15px;
+            background-color: #c51414;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ff3333;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Fruits</h1>
+</header>
+
+<div class="container">
+    <h2>🍎 Fresh Fruits</h2>
+    <div class="product-list">
+
+        <div class="product" data-id="1" data-name="Apples" data-price="120">
+            <img src="categories/apple.avif" alt="Apples">
+            <h3>Apples</h3>
+            <p>₹120 / kg</p>
+            <input type="number" min="0" value="0" class="quantity">
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product" data-id="2" data-name="Bananas" data-price="40">
+            <img src="categories/banana.avif" alt="Bananas">
+            <h3>Bananas</h3>
+            <p>₹40 / dozen</p>
+            <input type="number" min="0" value="0" class="quantity">
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product" data-id="3" data-name="Oranges" data-price="50">
+            <img src="categories/ORANGE.avif" alt="Oranges">
+            <h3>Oranges</h3>
+            <p>₹50 / dozen</p>
+            <input type="number" min="0" value="0" class="quantity">
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product" data-id="4" data-name="Grapes" data-price="90">
+            <img src="categories/Grapes.avif" alt="Grapes">
+            <h3>Grapes</h3>
+            <p>₹90 / kg</p>
+            <input type="number" min="0" value="0" class="quantity">
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 FreshMart Grocery | All Rights Reserved
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+document.querySelectorAll(".add-to-cart").forEach(button => {
+    button.addEventListener("click", () => {
+        let product = button.closest(".product");
+        let id = product.getAttribute("data-id");
+        let name = product.getAttribute("data-name");
+        let price = parseFloat(product.getAttribute("data-price"));
+        let quantity = parseInt(product.querySelector(".quantity").value);
+
+        if (quantity > 0) {
+            let existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += quantity;
+            } else {
+                cart.push({ id, name, price, quantity });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(`${quantity} × ${name} added to cart`);
+            product.querySelector(".quantity").value = 0;
+        } else {
+            alert("Please enter a quantity greater than 0.");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

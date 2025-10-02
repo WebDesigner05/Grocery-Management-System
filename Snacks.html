@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshMart - Beverages</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0fff0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(to right, #32CD32, #228B22);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #32CD32;
+            margin-bottom: 20px;
+            border-left: 6px solid #32CD32;
+            padding-left: 15px;
+        }
+
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .product {
+            background: linear-gradient(to bottom right, #e6ffe6, #ffffff);
+            border-radius: 12px;
+            padding: 15px;
+            width: 240px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product h3 {
+            margin: 10px 0;
+            color: #228B22;
+        }
+
+        .product p {
+            font-weight: bold;
+            color: #444;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Snacks</h1>
+</header>
+
+<div class="container">
+    <h2>🥯 Snacks</h2>
+    <div class="product-list">
+        <div class="product">
+            <img src="categories/chips.jpeg" alt="chips">
+            <h3>Chips</h3>
+            <p>₹60 / pack</p>
+        </div>
+        <div class="product">
+            <img src="categories/mixture.jpeg" alt="mixture">
+            <h3>Mixture</h3>
+            <p>₹50 / pack</p>
+        </div>
+        <div class="product">
+            <img src="categories/halwa.jpeg" alt="halwa">
+            <h3>Halwa</h3>
+            <p>₹120 / box</p>
+        </div>
+        <div class="product">
+            <img src="categories/soanpapdi.jpeg" alt="Soanpapdi">
+            <h3>SoanPapdi</h3>
+            <p>₹70 / box</p>
+        </div>
+        <div class="product">
+            <img src="categories/bunbutterjam.jpeg" alt="bunbutterjam">
+            <h3>BunButterJam</h3>
+            <p>₹60 / pack</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 FreshMart Grocery | All Rights Reserved
+</footer>
+
+</body>
+</html>

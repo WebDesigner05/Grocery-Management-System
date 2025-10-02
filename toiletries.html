@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshMart - Toiletries</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(to right, #0a0a0ade, #0e0d0dde);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #0c0c0c;
+            margin-bottom: 20px;
+            border-left: 6px solid #0c0c0c;
+            padding-left: 15px;
+        }
+
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .product {
+            background: linear-gradient(to bottom right, #292b29, #292b29);
+            border-radius: 12px;
+            padding: 15px;
+            width: 240px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product h3 {
+            margin: 10px 0;
+            color: #ffffff;
+        }
+
+        .product p {
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Toiletries</h1>
+</header>
+
+<div class="container">
+    <h2>🛀🏾 Toiletries</h2>
+    <div class="product-list">
+        <div class="product">
+            <img src="categories/toothbrush.jpeg" alt="toothbrush">
+            <h3>Toothbrush</h3>
+            <p>₹90/ piece</p>
+        </div>
+        <div class="product">
+            <img src="categories/toothpaste.jpeg" alt="toothpaste">
+            <h3>Toothpaste</h3>
+            <p>₹130 / piece</p>
+        </div>
+        <div class="product">
+            <img src="categories/soap.jpeg" alt="soap">
+            <h3>Soap</h3>
+            <p>₹80/ piece</p>
+        </div>
+        <div class="product">
+            <img src="categories/shampoo.jpeg" alt="Shampoo">
+            <h3>Shampoo</h3>
+            <p>₹230/ piece</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 FreshMart Grocery | All Rights Reserved
+</footer>
+
+</body>
+</html>

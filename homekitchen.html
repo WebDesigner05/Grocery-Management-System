@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshMart - Home&Kitchen</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0fff0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(to right, #32CD32, #228B22);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #32CD32;
+            margin-bottom: 20px;
+            border-left: 6px solid #32CD32;
+            padding-left: 15px;
+        }
+
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .product {
+            background: linear-gradient(to bottom right, #e6ffe6, #ffffff);
+            border-radius: 12px;
+            padding: 15px;
+            width: 240px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product h3 {
+            margin: 10px 0;
+            color: #228B22;
+        }
+
+        .product p {
+            font-weight: bold;
+            color: #444;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Home&Kitchen</h1>
+</header>
+
+<div class="container">
+    <h2>🍽️ Kitchen</h2>
+    <div class="product-list">
+        <div class="product">
+            <img src="categories/mixer.jpeg" alt="mixer">
+            <h3>Mixie</h3>
+            <p>₹6500/ pcs</p>
+        </div>
+        <div class="product">
+            <img src="categories/grinder.jpeg" alt="grinder">
+            <h3>Wet Grinder</h3>
+            <p>₹15350/ 5ltrs</p>
+        </div>
+        <div class="product">
+            <img src="categories/foodprocessor.jpeg" alt="foodprocessor">
+            <h3>FoodProcessor</h3>
+            <p>₹35000/ pcs</p>
+        </div>
+        <div class="product">
+            <img src="categories/juicer.jpeg" alt="juicer">
+            <h3>Juicer</h3>
+            <p>₹10500/ pcs</p>
+        </div>
+        <div class="product">
+            <img src="categories/spoonandfork.jpeg" alt="spoonandfork">
+            <h3>Spoon+Fork</h3>
+            <p>₹450/ 20pcs</p>
+        </div>
+        <div class="product">
+            <img src="categories/plates.jpeg" alt="plates">
+            <h3>Ceramic Plates</h3>
+            <p>₹200/ pcs</p>
+        </div>
+    </div>
+ <div class="container">
+    <h2>🏠 Home</h2>
+    <div class="product-list">
+        <div class="product">
+            <img src="categories/ironbox.jpeg" alt="ironbox">
+            <h3>IronBox</h3>
+            <p>₹5500/ pcs</p>
+        </div>
+        <div class="product">
+            <img src="categories/washingmachine.jpeg" alt="washingmachine">
+            <h3>WashingMachine</h3>
+            <p>₹45000/ 10kg(cap)</p>
+        </div>
+        <div class="product">
+            <img src="categories/fan.jpeg" alt="fan">
+            <h3>ElectricFan</h3>
+            <p>₹4500/ pcs</p>
+        </div>
+        <div class="product">
+            <img src="categories/waterheater.jpeg" alt="waterheater">
+            <h3>Waterheater</h3>
+            <p>₹13560/ 15ltrs</p>
+        </div>
+  </div>
+</div>
+
+<footer>
+    &copy; 2025 FreshMart Grocery | All Rights Reserved
+</footer>
+
+</body>
+</html>

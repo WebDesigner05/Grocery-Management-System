@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshMart - Cart</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(to right, #1A936F, #88B04B);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #88B04B;
+            text-align: center;
+        }
+
+        th {
+            background: #1A936F;
+            color: white;
+        }
+
+        img {
+            width: 60px;
+            border-radius: 6px;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 1.3em;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #88B04B;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2em;
+            color: greenyellow;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1A936F;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #1A936F;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Your Cart</h1>
+</header>
+
+<div class="container" id="cartContainer">
+    <!-- Cart will load here -->
+</div>
+
+<script>
+    function loadCart() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let container = document.getElementById("cartContainer");
+
+        if (cart.length === 0) {
+            container.innerHTML = `<div class="empty">Your cart is empty 🛒<br><a class="btn" href="index.html">Shop Now</a></div>`;
+            return;
+        }
+
+        let table = `<table>
+                        <tr>
+                            <th>Image</th>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>`;
+        let grandTotal = 0;
+
+        cart.forEach(item => {
+            let itemTotal = item.price * item.quantity;
+            grandTotal += itemTotal;
+
+            table += `<tr>
+                        <td><img src="${item.image}" alt="${item.name}"></td>
+                        <td>${item.name}</td>
+                        <td>₹${item.price}</td>
+                        <td>${item.quantity}</td>
+                        <td>₹${itemTotal}</td>
+                    </tr>`;
+        });
+
+        table += `</table>
+                  <div class="total">Grand Total: ₹${grandTotal}</div>
+                  <a class="btn" href="checkout1.html">Proceed to Checkout</a>
+                  <a class="btn" href="index.html" style="background:green;">Continue Shopping</a>`;
+
+        container.innerHTML = table;
+    }
+
+    loadCart();
+</script>
+
+</body>
+</html>

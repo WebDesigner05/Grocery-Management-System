@@ -1,0 +1,317 @@
+/*
+ * =======================================================
+ * 🎨 FRESHMART MODERN & ORGANIC STYLES 🌿
+ * =======================================================
+ */
+
+/* General Reset & Typography */
+body {
+    /* Changed font to a modern, crisp sans-serif stack */
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8fcf5; /* Very light, soft off-white/greenish background */
+    margin: 0;
+    padding: 0;
+    color: #333; /* Darker text for better readab ility */
+    line-height: 1.6;
+}
+
+/* Header Section */
+header {
+    /* Changed gradient to a fresh, natural green/teal */
+    background: linear-gradient(135deg, #1A936F, #88B04B);
+    padding: 20px 40px; /* More padding */
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Added subtle, long shadow for depth */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0; /* Removed 'auto' to let justify-content work */
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    flex-grow: 1; /* Allows it to occupy central space */
+    text-align: center; /* Center the title */
+}
+
+/* Header Right (Search & Buttons) */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative; /* Needed for search results positioning */
+}
+
+/* Search Box - Modernized Look */
+.header-right input[type="text"] {
+    padding: 12px 20px;
+    border-radius: 30px; /* Fully rounded search bar */
+    border: 2px solid #88B04B; /* Green border for contrast */
+    width: 280px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 1em;
+    background: #ffffff;
+}
+
+.header-right input[type="text"]:focus {
+    border-color: #1A936F;
+    box-shadow: 0 0 8px rgba(26, 147, 111, 0.4);
+}
+
+/* Header Buttons - Clean, Green & White */
+.header-right button {
+    padding: 10px 25px;
+    background-color: #ffffff;
+    color: #1A936F; /* Primary brand green */
+    border: 2px solid #1A936F;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    letter-spacing: 0.5px;
+}
+
+.header-right button:hover {
+    background-color: #1A936F;
+    color: white;
+    box-shadow: 0 4px 10px rgba(26, 147, 111, 0.3);
+}
+
+/* Main Content Layout */
+.categories, .daily-staples {
+    max-width: 1300px; /* Wider content area */
+    margin: 60px auto; /* Increased margin */
+    padding: 0 30px;
+}
+
+/* Section Headings - Stylish Underline Effect */
+h2 {
+    border-left: none; /* Removed the simple left border */
+    position: relative;
+    padding-left: 0;
+    color: #1A936F;
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 80px; /* Short, deliberate underline */
+    height: 4px;
+    background-color: #88B04B; /* Secondary green for accent */
+    border-radius: 2px;
+}
+
+/* Category Grid */
+.category-list {
+    display: grid;
+    /* Adjusted minmax for slightly larger, cleaner cards */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px; /* Increased gap */
+}
+
+/* Individual Category Card - Premium Look */
+.category {
+    /* Removed old gradient, using a clean white background */
+    background: #ffffff;
+    padding: 40px 15px; /* More vertical padding */
+    text-align: center;
+    border-radius: 18px; /* Softer, more modern rounded corners */
+    font-weight: 600;
+    font-size: 1.15em;
+    /* Enhanced, subtle 3D shadow for a 'floating' card effect */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 1px solid #e0e0e0; /* Light subtle border */
+}
+
+.category-link {
+    text-decoration: none;
+    color: #1A936F; /* Link color matching brand primary */
+    display: block;
+}
+
+.category:hover {
+    background: #e6f7e9; /* Light, soft green hover background */
+    transform: translateY(-5px); /* Subtle lift effect */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); /* More pronounced hover shadow */
+}
+
+/* Ad Banner - Slightly larger and center-aligned */
+.ad-banner {
+    max-width: 45%; /* Increased size */
+    height: 180px; /* Increased height */
+    margin: 80px auto 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); /* Deeper shadow */
+}
+
+.ad-slide img {
+    border-radius: 25px; /* Match banner radius */
+    width: 100%;
+    height: 100%;
+    
+
+}
+/* Ad Dots */
+.ad-dot {
+    width: 14px;
+    height: 14px;
+    margin: 0 7px;
+    background-color: #ccc;
+}
+
+.ad-dot.active {
+    background-color: #1A936F; /* Green active dot */
+}
+
+/* Info Section (bigbasket) - Cleaned up existing styles */
+.bigbasket-info {
+    max-width: 1000px !important; /* Slightly wider */
+    margin: 80px auto !important;
+    padding: 40px !important;
+    background: #ffffff !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    font-size: 1.05em !important;
+}
+
+.bigbasket-info h2 {
+    color: #1A936F !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+    font-size: 1.8em;
+}
+
+.bigbasket-info h2::after {
+    /* Apply new heading underline style */
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: #88B04B;
+    border-radius: 1.5px;
+}
+
+/* Footer Section - Unified Dark Style */
+footer {
+    /* Used a very dark gray instead of pure black for a softer look */
+    background-color: #1f1f1f !important; 
+    color: #e0e0e0 !important;
+    padding: 50px 40px !important;
+    margin-top: 60px !important;
+}
+
+footer h3 {
+    color: #88B04B !important; /* Secondary green for footer headings */
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+footer a {
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #1A936F !important; /* Hover color */
+}
+
+/* App Download & Social Icons Container */
+footer > div:nth-child(2) {
+    border-top: 1px solid #333 !important;
+    padding-top: 25px !important;
+    margin-top: 20px !important;
+}
+
+/*
+ * =======================================================
+ * 🔍 SEARCH DROPDOWN STYLES - INTEGRATED LOOK
+ * =======================================================
+ */
+
+#searchResults {
+    /* Positioning relative to the search box */
+    top: 50px; 
+    right: 0;
+    left: auto; /* Aligned to the right edge of the header-right container */
+    width: 300px; /* Slightly wider for better readability */
+    background: #1A936F; /* Primary brand color background for contrast */
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border: none; /* Removed harsh border */
+    padding: 5px;
+}
+
+.search-item {
+    padding: 10px 12px;
+    color: #ffffff; /* White text on green background */
+}
+
+.search-item[aria-selected="true"],
+.search-item:hover {
+    background: rgba(255, 255, 255, 0.15); /* Subtle white overlay on hover */
+}
+
+.muted {
+    color: #b3dfc4; /* Lighter text for the category */
+}
+
+.no-results {
+    color: #e6f7e9;
+}
+
+.highlight {
+    background: #88B04B; /* Secondary green for highlighting */
+    color: #1f1f1f; /* Dark text for highlight */
+    font-weight: 700;
+}
+
+/* Media Query Adjustment for new layout */
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 20px;
+    }
+
+    .header-right {
+        flex-direction: column;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .header-right input[type="text"] {
+        width: 100%; /* Full width search box */
+        max-width: 350px;
+    }
+
+    #searchResults {
+        /* Adjust positioning to be centered or full width under the search box */
+        position: absolute;
+        top: 60px; 
+        left: 50%;
+        transform: translateX(-50%);
+        width: 95%;
+        max-width: 350px;
+    }
+
+    .ad-banner {
+        max-width: 90%;
+        height: 250px;
+    }
+
+    .categories, .daily-staples {
+        padding: 0 15px;
+    }
+}

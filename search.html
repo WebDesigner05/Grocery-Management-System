@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live Search - Gold Theme</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #fff8ec;
+        padding: 50px;
+    }
+
+    /* Search Box */
+    #searchBox {
+        width: 280px;
+        padding: 10px;
+        border: 2px solid #ff9305;
+        border-radius: 6px;
+        font-size: 16px;
+        outline: none;
+    }
+
+    /* Search Results Dropdown */
+    #searchResults {
+        position: absolute;
+        top: 68px; /* adjust depending on your layout */
+        left: 50px; /* adjust to match search box position */
+        width: 280px;
+        max-height: 300px;
+        overflow-y: auto;
+        background: #e7a644; /* Gold background */
+        border-radius: 10px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        border: 1px solid #ff9305; /* Orange border */
+        z-index: 999;
+        padding: 6px;
+        display: none;
+    }
+
+    .search-item {
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: transparent;
+        transition: background 0.2s;
+        color: #fff;
+    }
+
+    .search-item[aria-selected="true"],
+    .search-item:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .muted {
+        font-weight: 400;
+        font-size: 0.9em;
+        color: #fffbe7;
+        margin-left: 8px;
+    }
+
+    .no-results {
+        padding: 10px;
+        color: #fffbe7;
+        text-align: center;
+    }
+
+    .highlight {
+        background: rgba(255,255,255,0.3);
+        padding: 0 3px;
+        border-radius: 3px;
+    }
+</style>
+</head>
+<body>
+
+<input type="text" id="searchBox" placeholder="Search products...">
+<div id="searchResults"></div>
+
+<script>
+    const products = [
+        { name: "Apple", category: "Fruits" },
+        { name: "Banana", category: "Fruits" },
+        { name: "Carrot", category: "Vegetables" },
+        { name: "Onion", category: "Vegetables" },
+        { name: "Milk", category: "Dairy" },
+        { name: "Cheese", category: "Dairy" }
+    ];
+
+    const searchBox = document.getElementById('searchBox');
+    const searchResults = document.getElementById('searchResults');
+
+    searchBox.addEventListener('input', function () {
+        const query = this.value.toLowerCase();
+        searchResults.innerHTML = '';
+
+        if (!query) {
+            searchResults.style.display = 'none';
+            return;
+        }
+
+        const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+
+        if (filtered.length === 0) {
+            searchResults.innerHTML = `<div class="no-results">No products found</div>`;
+        } else {
+            filtered.forEach(product => {
+                const highlighted = product.name.replace(new RegExp(query, 'gi'), match => `<span class="highlight">${match}</span>`);
+                const div = document.createElement('div');
+                div.className = 'search-item';
+                div.innerHTML = `${highlighted} <span class="muted">${product.category}</span>`;
+                div.onclick = () => {
+                    searchBox.value = product.name;
+                    searchResults.style.display = 'none';
+                };
+                searchResults.appendChild(div);
+            });
+        }
+
+        searchResults.style.display = 'block';
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!searchResults.contains(e.target) && e.target !== searchBox) {
+            searchResults.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>

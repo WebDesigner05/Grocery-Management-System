@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshMart - Stationery</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f9fff9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(to right, #14e7dd, #14e7dd);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #14e7dd;
+            margin-bottom: 20px;
+            border-left: 6px solid #14e7dd;
+            padding-left: 15px;
+        }
+
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .product {
+            background: linear-gradient(to bottom right, #eaffea, #ffffff);
+            border-radius: 12px;
+            padding: 15px;
+            width: 240px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product h3 {
+            margin: 10px 0;
+            color: #14e7dd;
+        }
+
+        .product p {
+            font-weight: bold;
+            color: #444;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Dairy</h1>
+</header>
+
+<div class="container">
+    <h2>🐮 Dairy</h2>
+    <div class="product-list">
+        <div class="product">
+            <img src="categories/milk.jpeg" alt="Milk">
+            <h3>Milk</h3>
+            <p>₹74/ litre</p>
+        </div>
+        <div class="product">
+            <img src="categories/curd.jpeg" alt="Curd">
+            <h3>Curd</h3>
+            <p>₹60/ litre</p>
+        </div>
+        <div class="product">
+            <img src="categories/butter.jpeg" alt="butter">
+            <h3>Butter</h3>
+            <p>₹180/ 100g</p>
+        </div>
+        <div class="product">
+            <img src="categories/cheese.jpeg" alt="cheese">
+            <h3>Cheese</h3>
+            <p>₹200/ pack</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 FreshMart Grocery | All Rights Reserved
+</footer>
+
+</body>
+</html>
